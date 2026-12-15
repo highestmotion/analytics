@@ -720,6 +720,7 @@ var ROUTES = [
   ['entry', 'Data Entry', '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'],
   ['screens', 'Data Entry', '', true],
   ['import', 'Data Entry', '', true],
+  ['pdfimport', 'Data Entry', '', true],
   ['preferences', 'Settings', '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>']
 ];
 var DEFAULT_SETTINGS = { erMethod: 'reach', erDenominator: 'matched', theme: 'system', nearPct: 90, currency: 'GH₵', hiddenPlatforms: [] };
@@ -1605,10 +1606,11 @@ VIEWS.insights.after = function () {
   };
   var tr = $('#aiToReport'); if (tr) tr.onclick = async function () { var m = S.insMonth, d = reportDraft(m); d.observations = (d.observations ? d.observations + '\n\n' : '') + 'AI-assisted analysis (verify before sharing):\n' + AI.text; await saveDoc('reports', m, d); toast('Added to the ' + mLabel(m) + ' report draft'); };
 };
-// ===================== REPORT DATA: July–September 2026 (from CEQA Marketing monthly reports) =====================
-var REPORT_SEED_ID = 'reports-2026-07-09-v1';
+// ===================== REPORT DATA: July–November 2026 (from CEQA Marketing monthly reports) =====================
+var REPORT_SEED_ID = 'reports-2026-07-11-v1';
 var SRC_AUG = 'Source: Social Media Engagement Report, August 2026 (July/August figures).';
 var SRC_SEP = 'Source: Social Media Engagement Report, September 2026.';
+var SRC_NOV = 'Source: Social Media Engagement Report, November 2026 (October/November figures).';
 var REPORT_DATA = [
   // ---- July 2026 (baseline in the August report). End-of-July follower totals were not reported. ----
   { platformId: 'tiktok', month: '2026-07', scope: 'total', reach: 1100000, videoViews: 1100000, likes: 67000, comments: 950, shares: 3600, profileVisits: 33000, newFollowers: 1365, notes: SRC_AUG + ' Reach = TikTok views (report method). Engagements = likes + comments + shares.' },
@@ -1627,7 +1629,19 @@ var REPORT_DATA = [
   { platformId: 'facebook', month: '2026-09', scope: 'total', reach: 507500, engagementsReported: 15200, newFollowers: 222, openFollowers: 8310, closeFollowers: 8454, notes: SRC_SEP + ' Window: last 28 days as exported. Reach = Facebook views; engagements = reported interactions.' },
   { platformId: 'instagram', month: '2026-09', scope: 'total', reach: 1011300, engagementsReported: 22200, newFollowers: 325, openFollowers: 168000, closeFollowers: 168325, notes: SRC_SEP + ' Window: 1–30 Sep. Reach = Instagram views; engagements = reported interactions.' },
   { platformId: 'x', month: '2026-09', scope: 'organic', reach: 205100, impressions: 205100, engagementsReported: 5300, likes: 2900, shares: 603, comments: 1200, newFollowers: 171, openFollowers: 30500, closeFollowers: 30600, notes: SRC_SEP + ' Organic impressions used as reach. Shares = reposts; comments = replies. Closing followers reported as "30.6K" (rounded). X reports a 2.6% organic engagement rate.' },
-  { platformId: 'x', month: '2026-09', scope: 'paid', reach: 615459, impressions: 615459, notes: SRC_SEP + ' Paid campaign impressions. Paid engagement was not supplied.' }
+  { platformId: 'x', month: '2026-09', scope: 'paid', reach: 615459, impressions: 615459, notes: SRC_SEP + ' Paid campaign impressions. Paid engagement was not supplied.' },
+  // ---- October 2026 (baseline in the November report, taken from the October report) ----
+  { platformId: 'tiktok', month: '2026-10', scope: 'total', reach: 2000000, videoViews: 2000000, likes: 186800, comments: 6400, shares: 10400, profileVisits: 44500, newFollowers: 2228, openFollowers: 88034, closeFollowers: 90262, notes: SRC_NOV + ' Reach = TikTok views (report method; shown as "2M"). Views lifted by viral videos: Jumboszn hook (350K+), Mini Bucket Rodster (320K+), Bobzydget scam call (260K+).' },
+  { platformId: 'facebook', month: '2026-10', scope: 'total', reach: 598000, engagementsReported: 4100, newFollowers: 279, openFollowers: 8454, closeFollowers: 8703, notes: SRC_NOV + ' Reach = Facebook views; engagements = reported interactions.' },
+  { platformId: 'instagram', month: '2026-10', scope: 'total', reach: 776600, engagementsReported: 18400, newFollowers: 1128, openFollowers: 168325, closeFollowers: 169453, notes: SRC_NOV + ' Reach = Instagram views; engagements = reported interactions.' },
+  { platformId: 'x', month: '2026-10', scope: 'organic', reach: 222900, impressions: 222900, engagementsReported: 4600, likes: 3000, shares: 524, newFollowers: 197, openFollowers: 30600, closeFollowers: 30600, notes: SRC_NOV + ' Organic impressions used as reach. Shares = reposts. Follower total reported rounded as "30.6K".' },
+  { platformId: 'x', month: '2026-10', scope: 'paid', reach: 756353, impressions: 756353, notes: SRC_NOV + ' Paid campaign impressions. Paid engagement was not supplied.' },
+  // ---- November 2026 ----
+  { platformId: 'tiktok', month: '2026-11', scope: 'total', reach: 1500000, videoViews: 1500000, likes: 106100, comments: 2900, shares: 5200, profileVisits: 42800, newFollowers: 1285, openFollowers: 90262, closeFollowers: 91547, notes: SRC_NOV + ' Window: 31 Oct–29 Nov. Reach = TikTok views (shown as "1.5M"). No comparable viral hit after October.' },
+  { platformId: 'facebook', month: '2026-11', scope: 'total', reach: 798900, engagementsReported: 3900, newFollowers: 93, openFollowers: 8703, closeFollowers: 8739, notes: SRC_NOV + ' Window: 1–30 Nov; total captured 1 Dec. Reach = Facebook views. New followers = Meta follows (93); net growth was 36. Boosted Chris B App posts led views.' },
+  { platformId: 'instagram', month: '2026-11', scope: 'total', reach: 1000000, engagementsReported: 16100, newFollowers: 1096, openFollowers: 169453, closeFollowers: 170549, notes: SRC_NOV + ' Window: 1–30 Nov; total captured 1 Dec. Reach = Instagram views (shown as "1.0M"). Cross-posted Meta content may count on both Facebook and Instagram.' },
+  { platformId: 'x', month: '2026-11', scope: 'organic', reach: 85400, impressions: 85400, engagementsReported: 2100, likes: 1000, shares: 503, newFollowers: 111, openFollowers: 30600, closeFollowers: 30600, notes: SRC_NOV + ' Window: last 4 weeks to 30 Nov. Organic impressions used as reach. Shares = reposts. Follower total reported rounded as "30.6K".' },
+  { platformId: 'x', month: '2026-11', scope: 'paid', reach: 1054570, impressions: 1054570, linkClicks: 172, notes: SRC_NOV + ' Paid campaign impressions, 1–30 Nov (delivery stopped after 19 Nov). Spend US$410.29 (not entered as ad spend, which is in GH₵). Paid engagement was not supplied.' }
 ];
 var REPORT_KPIS = [
   { id: 'kpi_reach_growth', name: 'Monthly reach growth (portfolio)', metric: 'reachGrowth', platformId: 'all', target: 5, direction: 'higher', nearPct: 90, order: 1 },
@@ -1663,13 +1677,13 @@ async function seedReports(force) {
   // 3. KPIs from the September report method.
   REPORT_KPIS.forEach(function (k) { var ex = S.kpis.find(function (x) { return x.id === k.id; }); if (!ex || force || (k.id === 'kpi_er' && ex.metric === 'er')) { var o = Object.assign({}, k); delete o.id; jobs.push(['set', 'kpis', k.id, o]); } });
   await holdRender(async function () {
-    var pg = jobs.length > 8 ? progress('Adding your July–September report data') : null;
+    var pg = jobs.length > 8 ? progress('Adding your July–November report data') : null;
     for (var i = 0; i < jobs.length; i++) { var j = jobs[i]; try { if (j[0] === 'del') await deleteDoc(j[1], j[2]); else await saveDoc(j[1], j[2], j[3]); } catch (e) { if (e && e.code === 'quota_exceeded') break; } if (pg) pg(i + 1, jobs.length); }
     await saveSettings({ seeded: REPORT_SEED_ID });
     if (pg) Modal.close();
-    resetPeriods('2026-09');
+    resetPeriods('2026-11');
   });
-  toast('July–September 2026 report figures added' + (skipped.length ? ' (kept your own entries for ' + skipped.join(', ') + ')' : ''));
+  toast('July–November 2026 report figures added' + (skipped.length ? ' (kept your own entries for ' + skipped.join(', ') + ')' : ''));
 }
 // ===================== SCREENSHOT IMPORT =====================
 var OCR_CFG = window.__OCR_CFG || {
@@ -1687,7 +1701,7 @@ var SHOT_MAP = {
   x: [[['impressions'], ['reach', 'impressions']], [['engagements'], ['engagementsReported']], [['likes'], ['likes']], [['reposts', 'retweets'], ['shares']], [['replies'], ['comments']], [['bookmarks'], ['saves']], [['profile visits'], ['profileVisits']], [['new follows', 'new followers'], ['newFollowers']], [['link clicks'], ['linkClicks']], [['followers'], ['closeFollowers']]],
   _default: [[['accounts reached', 'reach'], ['reach']], [['impressions'], ['impressions']], [['video views', 'views'], ['videoViews']], [['profile visits', 'profile views'], ['profileVisits']], [['likes', 'reactions'], ['likes']], [['comments'], ['comments']], [['shares'], ['shares']], [['saves'], ['saves']], [['engagements', 'interactions'], ['engagementsReported']], [['link clicks'], ['linkClicks']], [['new followers'], ['newFollowers']], [['followers'], ['closeFollowers']]]
 };
-function shotMap(pid) { return SHOT_MAP[pid] || SHOT_MAP._default; }
+function shotMap(pid) { return pid === 'x_report' ? RPDF_XMAP : SHOT_MAP[pid] || SHOT_MAP._default; }
 function shotFields(pid) { var o = []; shotMap(pid).forEach(function (m) { m[1].forEach(function (f) { if (o.indexOf(f) < 0) o.push(f); }); }); return o; }
 var SHOT = { files: [], platformId: null, month: null, scope: null, busy: false, status: '', result: null, err: '' };
 var OCR_WORKER = null;
@@ -1897,6 +1911,278 @@ VIEWS.screens.after = function () {
     if (ex && ex.sample) delete rec.sample;
     this.disabled = true;
     try { await saveDoc('metrics', ex ? ex.id : uidGen('m'), rec); toast('Saved ' + Object.keys(patch).length + ' figure(s) to ' + pName(pid) + ', ' + mLabel(SHOT.month)); SHOT.files.forEach(function (f) { URL.revokeObjectURL(f.url); }); SHOT.files = []; SHOT.result = null; SHOT.status = ''; render(); } catch (e) { this.disabled = false; }
+  };
+};
+// ===================== REPORT PDF IMPORT =====================
+// Reads the figures out of a finished monthly report saved as PDF (for example the Social Media Engagement Report
+// exported from PowerPoint). Text PDFs are read directly; scanned pages fall back to on-device text recognition.
+// Each page is matched to the platform it is about, figures are matched to fields with the same label rules as
+// screenshot import, and everything is shown for checking before anything is saved.
+var PDF_CFG = window.__PDF_CFG || {
+  script: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+};
+var RPDF_XMAP = [[['organic impressions'], ['reach', 'impressions']], [['paid impressions', 'paid campaign impressions'], ['_paidImp']], [['combined impressions', 'total impressions'], ['_combined']], [['engagements'], ['engagementsReported']], [['likes'], ['likes']], [['reposts', 'retweets'], ['shares']], [['replies'], ['comments']], [['bookmarks'], ['saves']], [['profile visits'], ['profileVisits']], [['new follows', 'new followers'], ['newFollowers']]];
+var RPDF = { file: null, busy: false, status: '', err: '', result: null, month: null, monthTouched: false, saved: null };
+function loadLib(url, ready) {
+  return new Promise(function (res, rej) {
+    if (ready()) return res();
+    var s = document.createElement('script'); s.src = url;
+    s.onload = function () { ready() ? res() : rej(new Error('A reading library loaded incorrectly. Reload the page.')); };
+    s.onerror = function () { rej(new Error('Could not load the PDF reader. Check your internet connection.')); };
+    document.head.appendChild(s);
+  });
+}
+async function getPdfJs() {
+  await loadLib(PDF_CFG.script, function () { return !!window.pdfjsLib; });
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_CFG.worker;
+  return window.pdfjsLib;
+}
+// Turn pdf.js text items into the same line/word/bbox shape the OCR engine returns, so extractFromOcr can be reused.
+function pdfTextToLines(tc, vp) {
+  var words = [];
+  tc.items.forEach(function (it) {
+    var str = it.str || ''; if (!str.trim()) return;
+    var t = window.pdfjsLib.Util.transform(vp.transform, it.transform);
+    var fh = Math.max(4, Math.hypot(t[2], t[3])), x0 = t[4], yb = t[5], w = (it.width || 0) * vp.scale, cw = str.length ? w / str.length : 0;
+    var re = /\S+/g, m;
+    while ((m = re.exec(str))) words.push({ text: m[0], bbox: { x0: x0 + m.index * cw, x1: x0 + (m.index + m[0].length) * cw, y0: yb - fh, y1: yb } });
+  });
+  words.sort(function (a, b) { return a.bbox.y1 - b.bbox.y1 || a.bbox.x0 - b.bbox.x0; });
+  var lines = [];
+  words.forEach(function (w) {
+    var hgt = w.bbox.y1 - w.bbox.y0, L = lines.find(function (l) { return Math.abs(l.yb - w.bbox.y1) < hgt * 0.45; });
+    if (!L) { L = { yb: w.bbox.y1, words: [] }; lines.push(L); }
+    L.words.push(w);
+  });
+  lines.sort(function (a, b) { return a.yb - b.yb; });
+  return lines.map(function (l) {
+    l.words.sort(function (a, b) { return a.bbox.x0 - b.bbox.x0; });
+    // Letter-spaced headings ("O C T N E W F O L L O W E R S") come out one letter per word: join them back up.
+    var mw = [];
+    l.words.forEach(function (w) { var pv = mw[mw.length - 1], fh = w.bbox.y1 - w.bbox.y0; if (pv && /^[A-Za-z-]{1,2}$/.test(w.text) && /^[A-Za-z-]+$/.test(pv.text) && pv.short && w.bbox.x0 - pv.bbox.x1 < fh * 0.9) { pv.text += w.text; pv.bbox = { x0: pv.bbox.x0, x1: w.bbox.x1, y0: pv.bbox.y0, y1: pv.bbox.y1 }; } else mw.push({ text: w.text, bbox: w.bbox, short: /^[A-Za-z-]{1,2}$/.test(w.text) }); });
+    l.words = mw.map(function (w) { return { text: w.text, bbox: w.bbox }; });
+    // Words far apart on one baseline are separate cells (card grids); keep them as one line but the extractor's
+    // "blocked by another label" rule stops a label grabbing a number that belongs to the next card.
+    return { text: l.words.map(function (w) { return w.text; }).join(' '), words: l.words, bbox: { x0: Math.min.apply(null, l.words.map(function (w) { return w.bbox.x0; })), x1: Math.max.apply(null, l.words.map(function (w) { return w.bbox.x1; })), y0: Math.min.apply(null, l.words.map(function (w) { return w.bbox.y0; })), y1: l.yb } };
+  });
+}
+// Which platform is a page about? Only assign a page when one platform clearly dominates; summary pages that
+// discuss several platforms are skipped so their mixed figures are not filed under the wrong platform.
+function pagePlatform(text) {
+  var plats = activePlatforms(), cnt = {};
+  plats.forEach(function (p) {
+    var n = 0;
+    if (p.id === 'x') n = (text.match(/(^|[^A-Za-z])X(?![A-Za-z'’])/g) || []).length + (text.match(/twitter/gi) || []).length;
+    else { var nm = p.name.replace(/\s*\(.*\)$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); n = (text.match(new RegExp('\\b' + nm + '\\b', 'gi')) || []).length; }
+    if (n) cnt[p.id] = n;
+  });
+  var ids = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
+  if (!ids.length) return null;
+  if (ids.length === 1 || cnt[ids[0]] >= 2 * cnt[ids[1]]) return ids[0];
+  return null;
+}
+// Report slides show "previous → current" pairs (e.g. "Views 2M → 1.5M"). Keep only the value after the arrow so
+// the previous month's figure is never saved against the reporting month.
+function keepCurrentOfPairs(lines) {
+  // Narrative sentences ("…the page grew by a net 36 followers") are not figure cards: leave them out.
+  lines = lines.filter(function (l) { return l.words.filter(function (w) { return /^[a-z][a-z’'(),.;:-]*$/.test(w.text); }).length < 4; });
+  lines.forEach(function (l) {
+    var ws = l.words, out = [];
+    for (var i = 0; i < ws.length; i++) {
+      if (/^(→|->|➜|⟶)$/.test(ws[i].text) && out.length && parseCount(out[out.length - 1].text) !== null && ws[i + 1]) { var prev = out.pop(); ws[i + 1] = { text: ws[i + 1].text, bbox: { x0: prev.bbox.x0, x1: ws[i + 1].bbox.x1, y0: Math.min(prev.bbox.y0, ws[i + 1].bbox.y0), y1: ws[i + 1].bbox.y1 } }; continue; }
+      // Chart axis/ratio values such as "0.75" or "1.0" are not counts.
+      if (/^\d+\.\d+$/.test(ws[i].text)) continue;
+      out.push(ws[i]);
+    }
+    l.words = out; l.text = out.map(function (w) { return w.text; }).join(' ');
+  });
+  return lines;
+}
+async function readReportPdf(file, onStatus) {
+  onStatus('Loading the PDF reader…');
+  var lib = await getPdfJs();
+  var doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  var pages = [], fullText = '', ocrUsed = false;
+  for (var p = 1; p <= doc.numPages; p++) {
+    onStatus('Reading page ' + p + ' of ' + doc.numPages + '…');
+    var page = await doc.getPage(p), vp = page.getViewport({ scale: 1.5 }), tc = await page.getTextContent();
+    var lines = pdfTextToLines(tc, vp), text = lines.map(function (l) { return l.text; }).join('\n');
+    if (text.replace(/\s/g, '').length < 25) {
+      // Scanned or image-only page: render it and use on-device text recognition.
+      ocrUsed = true;
+      var c = document.createElement('canvas'); c.width = Math.round(vp.width * 1.4); c.height = Math.round(vp.height * 1.4);
+      await page.render({ canvasContext: c.getContext('2d'), viewport: page.getViewport({ scale: 2.1 }) }).promise;
+      var w = await getOcrWorker(function (m) { if (m.status === 'recognizing text') onStatus('Recognising text on page ' + p + '… ' + Math.round((m.progress || 0) * 100) + '%'); });
+      var r = await w.recognize(c); lines = (r.data.lines || []).map(function (l) { return { text: l.text || '', words: l.words || [], bbox: l.bbox }; }); text = r.data.text || '';
+    }
+    pages.push({ n: p, lines: lines, text: text }); fullText += '\n' + text;
+  }
+  var month = detectMonth(fullText);
+  // Reports compare two months; the reporting month is the one in the title ("… REPORT November 2026").
+  var tm = fullText.match(/report[^\n]{0,40}\n?\s*(january|february|march|april|may|june|july|august|september|october|november|december)\s+(20\d\d)/i);
+  if (tm) month = tm[2] + '-' + String(MNF.findIndex(function (n) { return n.toLowerCase() === tm[1].toLowerCase(); }) + 1).padStart(2, '0');
+  var recs = {}, skipped = [];
+  pages.forEach(function (pg) {
+    var pid = pagePlatform(pg.text);
+    if (!pid) { skipped.push(pg.n); return; }
+    pg.lines = keepCurrentOfPairs(pg.lines); var ex = extractFromOcr({ lines: pg.lines }, pid);
+    if (pid === 'x') {
+      var exr = extractFromOcr({ lines: pg.lines }, 'x_report');
+      if (exr._paidImp) addRec(recs, 'x|paid', 'x', 'paid', { reach: exr._paidImp, impressions: exr._paidImp }, pg.n);
+      if (exr.reach || exr._paidImp || exr._combined) { delete exr._paidImp; delete exr._combined; ex = exr; }
+    }
+    if (Object.keys(ex).length) addRec(recs, pid + '|' + (pid === 'x' ? 'organic' : 'total'), pid, pid === 'x' ? 'organic' : 'total', ex, pg.n);
+  });
+  // Follower summary pages list every platform side by side; read closing totals from "<n> followers" cards.
+  pages.forEach(function (pg) {
+    if (pagePlatform(pg.text) || !/followers/i.test(pg.text)) return;
+    var order = [], plats = activePlatforms();
+    pg.lines.forEach(function (l) { var hits = plats.filter(function (p) { var nm = p.id === 'x' ? 'X' : p.name.replace(/\s*\(.*\)$/, ''); return l.words.some(function (w) { return w.text.replace(/[^A-Za-z]/g, '').toLowerCase() === nm.toLowerCase(); }); }); if (hits.length >= 3 && !order.length) order = l.words.map(function (w) { var t = w.text.replace(/[^A-Za-z]/g, '').toLowerCase(); var p = plats.find(function (q) { return (q.id === 'x' ? 'x' : q.name.replace(/\s*\(.*\)$/, '').toLowerCase()) === t; }); return p ? { id: p.id, x: (w.bbox.x0 + w.bbox.x1) / 2 } : null; }).filter(Boolean); });
+    if (order.length < 2) return;
+    pg.lines.forEach(function (l) {
+      for (var i = 0; i < l.words.length - 1; i++) {
+        if (!/^followers?$/i.test(l.words[i + 1].text)) continue;
+        var v = parseCount(l.words[i].text); if (v === null || v < 100) continue;
+        var cx = (l.words[i].bbox.x0 + l.words[i].bbox.x1) / 2, near = order.slice().sort(function (a, b) { return Math.abs(a.x - cx) - Math.abs(b.x - cx); })[0];
+        var key = near.id + '|' + (near.id === 'x' ? 'organic' : 'total'), cur = recs[key] && recs[key].values.closeFollowers;
+        if (!cur) addRec(recs, key, near.id, near.id === 'x' ? 'organic' : 'total', { closeFollowers: { value: v, raw: l.words[i].text, label: 'followers (summary page)' } }, pg.n);
+      }
+    });
+    // "NOV NEW FOLLOWERS" cards: numbers under a label naming the reporting month are that month's new followers.
+    if (!month) return;
+    var mAbbr = MN[+month.slice(5) - 1].toLowerCase(), colW = order.length > 1 ? Math.abs(order[1].x - order[0].x) / 2 : 200;
+    pg.lines.forEach(function (l, li) {
+      l.words.forEach(function (w) {
+        var v = parseCount(w.text); if (v === null || /%/.test(w.text)) return;
+        var cx = (w.bbox.x0 + w.bbox.x1) / 2, lab = null;
+        for (var k = li - 1; k >= 0 && k >= li - 2 && !lab; k--) { var cw = pg.lines[k].words.filter(function (x) { return Math.abs((x.bbox.x0 + x.bbox.x1) / 2 - cx) < colW; }).map(function (x) { return x.text; }).join(' '); if (cw) lab = cw; }
+        if (!lab || !new RegExp('^' + mAbbr + '[a-z]*\\.?\\s*new\\s*followers', 'i').test(lab)) return;
+        var near = order.slice().sort(function (a, b) { return Math.abs(a.x - cx) - Math.abs(b.x - cx); })[0], key = near.id + '|' + (near.id === 'x' ? 'organic' : 'total');
+        if (!(recs[key] && recs[key].values.newFollowers)) addRec(recs, key, near.id, near.id === 'x' ? 'organic' : 'total', { newFollowers: { value: v, raw: w.text, label: MN[+month.slice(5) - 1] + ' new followers (summary page)' } }, pg.n);
+      });
+    });
+  });
+  return { engine: ocrUsed ? 'PDF text with on-device recognition for scanned pages' : 'PDF text', pages: pages.length, month: month, records: Object.keys(recs).map(function (k) { return recs[k]; }), skipped: skipped, text: fullText };
+}
+function addRec(recs, key, pid, scope, vals, page) {
+  var R = recs[key] || (recs[key] = { platformId: pid, scope: scope, include: true, values: {}, conflicts: {} });
+  Object.keys(vals).forEach(function (f) { var v = Object.assign({ page: page }, vals[f]); if (!R.values[f]) R.values[f] = v; else if (R.values[f].value !== v.value) (R.conflicts[f] = R.conflicts[f] || []).push(v.raw + ' on page ' + page); });
+}
+// When Claude is available (app opened inside Claude), it reads the report text more reliably than the label matcher.
+async function readReportPdfClaude(text, fallbackMonth) {
+  var fl = FIELDS.map(function (f) { return f.k + ' (' + f.l + ')'; }).join(', ');
+  var prompt = 'Below is the text of a monthly social media performance report for a restaurant brand, extracted from a PDF. Extract the CURRENT reporting month figures for each platform. Never estimate or calculate; use only figures printed in the text. Where a slide shows "previous → current", take the current value. Ignore percentage changes and engagement-rate percentages.\n' +
+    'Rules: reach = views for TikTok, Facebook and Instagram; for X, reach = impressions. X organic and X paid are separate records (scope "organic" and "paid"); other platforms use scope "total". engagementsReported = reported interactions/engagements total. shares = reposts on X. newFollowers = new followers/follows; closeFollowers = total followers at month end; openFollowers = total at the end of the previous month if printed.\n' +
+    'Allowed fields: ' + fl + '.\nExpand abbreviations: 784.3K = 784300, 1.5M = 1500000.\n' +
+    'Return JSON only: {"month": "YYYY-MM", "records": [{"platform": "tiktok|facebook|instagram|x|linkedin|youtube", "scope": "total|organic|paid", "values": {"<field>": {"value": <number>, "label": "<text as printed>", "page": <page number or null>}}}]}\n\nREPORT TEXT:\n' + text.slice(0, 60000);
+  var out = await SAMPLE.json(prompt);
+  var recs = ((out && out.records) || []).map(function (r) {
+    var vals = {}; Object.keys(r.values || {}).forEach(function (f) { var v = N(r.values[f] && r.values[f].value); if (v !== null && FIELDS.some(function (x) { return x.k === f; })) vals[f] = { value: v, raw: String(r.values[f].value), label: r.values[f].label || '', page: r.values[f].page || null }; });
+    var pid = pById(r.platform) && allPlatforms().some(function (p) { return p.id === r.platform; }) ? r.platform : null;
+    return pid ? { platformId: pid, scope: ['total', 'organic', 'paid'].indexOf(r.scope) >= 0 ? r.scope : (pid === 'x' ? 'organic' : 'total'), include: true, values: vals, conflicts: {} } : null;
+  }).filter(function (r) { return r && Object.keys(r.values).length; });
+  return { engine: 'Claude', month: out && /^\d{4}-\d{2}$/.test(out.month || '') ? out.month : fallbackMonth, records: recs };
+}
+function rpdfSync() {
+  var R = RPDF.result; if (!R) return;
+  R.records.forEach(function (rec, i) {
+    var inc = $('[data-rpinc="' + i + '"]'); if (inc) rec.include = inc.checked;
+    rec.edits = rec.edits || {}; rec.use = rec.use || {};
+    $$('[data-rpv^="' + i + ':"]').forEach(function (el) { rec.edits[el.dataset.rpv.split(':')[1]] = el.value; });
+    $$('[data-rpuse^="' + i + ':"]').forEach(function (el) { rec.use[el.dataset.rpuse.split(':')[1]] = el.checked; });
+  });
+}
+VIEWS.pdfimport = function () {
+  renderFilters(false);
+  if (!RPDF.month) RPDF.month = latestMonth() < thisMonth() ? Calc.addMonths(latestMonth(), 1) : latestMonth();
+  if (RPDF.month > thisMonth()) RPDF.month = thisMonth();
+  var html = sampleBanner() + '<div class="grid g-2"><div class="panel"><div class="panel-h"><h2>1. Add the finished report</h2><p>Upload the final monthly report as a PDF, such as the Social Media Engagement Report exported from PowerPoint. The figures for each platform are read from its own page.</p></div><div class="panel-b">' +
+    '<label class="drop" id="rpDrop" tabindex="0"><input type="file" id="rpFile" accept="application/pdf,.pdf" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 15h1.5a1.5 1.5 0 0 0 0-3H8v5M13 12v5h1a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2z"/></svg><b>' + (RPDF.file ? h(RPDF.file.name) : 'Choose report PDF') + '</b><span>' + (RPDF.file ? (RPDF.file.size / 1048576).toFixed(1) + ' MB · click to choose a different file' : 'or drop it here · PDF up to 40 MB') + '</span></label>' +
+    '<div class="form-grid" style="margin-top:16px"><div class="field"><label for="rpMonthSel">Reporting month ' + tip('Detected from the report title after reading. Change it if the report covers a different month.') + '</label>' + monthSelect('rpMonthSel', RPDF.month) + '</div></div>' +
+    '<div class="actions" style="margin-top:16px"><button class="btn primary" id="rpRead"' + (!RPDF.file || RPDF.busy ? ' disabled' : '') + '>' + (RPDF.busy ? 'Reading…' : 'Read report') + '</button>' + (RPDF.file ? '<button class="btn ghost" id="rpClear">Clear</button>' : '') + '<span class="small muted" id="rpStatus">' + h(RPDF.status) + '</span></div>' + (RPDF.err ? '<div class="banner err" style="margin-top:12px">' + h(RPDF.err) + '</div>' : '') +
+    '<p class="small muted" style="margin-bottom:0">' + (SAMPLE ? 'The report text is read by Claude. ' : 'The PDF is read on this device and is not uploaded anywhere. ') + 'Pages that compare several platforms (summaries, scorecards) are skipped. Where a page shows "October → November", only the later figure is taken. Nothing is saved until you check the figures and click Save.</p></div></div>';
+  var R = RPDF.result;
+  html += '<div class="panel"><div class="panel-h"><h2>2. Check and save</h2><p>One block per platform. Untick anything you do not want to save, and correct any figure that looks wrong.</p></div><div class="panel-b">';
+  if (RPDF.saved) html += '<div class="banner info" style="margin-bottom:12px">' + h(RPDF.saved) + ' <a href="#overview">Open the Overview</a></div>';
+  if (!R) html += '<div class="empty" style="padding:30px 10px"><p style="margin:0">Figures will appear here after you click <b>Read report</b>.</p></div>';
+  else {
+    html += '<div class="small muted" style="margin-bottom:10px">' + h(R.engine) + (R.pages ? ' · ' + R.pages + ' page(s)' : '') + ' · ' + R.records.length + ' platform record(s) for <b>' + mLabel(RPDF.month, true) + '</b>' + (R.month && R.month !== RPDF.month ? ' · the report title says ' + mLabel(R.month) + ' <button class="btn sm" id="rpUseMonth">Use ' + mLabel(R.month) + '</button>' : '') + (R.skipped && R.skipped.length ? ' · pages skipped as multi-platform or general: ' + R.skipped.join(', ') : '') + '</div>';
+    if (!R.records.length) html += '<div class="banner info">No platform figures could be matched. If the PDF is a scan, try a sharper export, or use Monthly figures to enter them by hand.</div>';
+    R.records.forEach(function (rec, i) {
+      var pid = rec.platformId, ex = findRecord(pid, RPDF.month, rec.scope), fields = shotFields(pid).concat(Object.keys(rec.values).filter(function (f) { return shotFields(pid).indexOf(f) < 0; }));
+      html += '<div class="rp-rec" style="border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px' + (rec.include ? '' : ';opacity:.55') + '"><div class="actions" style="margin-bottom:8px"><label class="chk"><input type="checkbox" data-rpinc="' + i + '"' + (rec.include ? ' checked' : '') + '> <b>' + h(pName(pid)) + '</b></label><select data-rpscope="' + i + '" aria-label="Scope for ' + h(pName(pid)) + '"><option value="total"' + (rec.scope === 'total' ? ' selected' : '') + '>Total</option><option value="organic"' + (rec.scope === 'organic' ? ' selected' : '') + '>Organic</option><option value="paid"' + (rec.scope === 'paid' ? ' selected' : '') + '>Paid</option></select><span class="small muted">' + (ex ? 'Updates the existing ' + mLabel(RPDF.month) + ' record' : 'New ' + mLabel(RPDF.month) + ' record') + '</span></div>' +
+        '<div class="tw"><table><thead><tr><th>Use</th><th>Field</th><th>Value</th><th class="n">Currently saved</th><th>Read from</th></tr></thead><tbody>' +
+        fields.map(function (f) {
+          var meta = FIELDS.find(function (x) { return x.k === f; }); if (!meta) return '';
+          var v = rec.values[f], cur = ex ? N(ex[f]) : null, edited = rec.edits && rec.edits[f] !== undefined ? rec.edits[f] : (v ? String(v.value) : ''), use = rec.use && rec.use[f] !== undefined ? rec.use[f] : !!v, nv = N(edited), diff = nv !== null && cur !== null && cur !== nv;
+          return '<tr' + (diff ? ' style="background:var(--yellow-soft)"' : '') + '><td><input type="checkbox" data-rpuse="' + i + ':' + f + '"' + (use ? ' checked' : '') + ' aria-label="Use ' + h(meta.l) + '"></td><td>' + h(meta.l) + '</td><td><input type="text" inputmode="decimal" data-rpv="' + i + ':' + f + '" value="' + h(edited) + '" placeholder="Not found" style="width:130px"></td><td class="n">' + (cur === null ? ND : fmtInt(cur) + (diff ? ' <span class="small" style="color:var(--warn)">differs</span>' : '')) + '</td><td class="small muted" style="white-space:normal;min-width:120px">' + (v ? '“' + h(v.label) + '” → ' + h(v.raw) + (v.page ? ' (page ' + v.page + ')' : '') : '') + (rec.conflicts[f] ? '<br><span style="color:var(--warn)">Also found: ' + h(rec.conflicts[f].join(', ')) + '</span>' : '') + '</td></tr>';
+        }).join('') + '</tbody></table></div></div>';
+    });
+    html += '<div class="actions"><select id="rpAddP" aria-label="Platform to add">' + platformOptions(null) + '</select><button class="btn sm" id="rpAdd">Add a platform by hand</button></div>' +
+      '<div id="rpErr" class="small" style="color:var(--bad);margin-top:8px"></div><div class="actions" style="margin-top:14px"><button class="btn primary" id="rpSave"' + (R.records.length ? '' : ' disabled') + '>Save ticked figures</button><button class="btn ghost" id="rpDiscard">Discard</button></div>';
+  }
+  html += '</div></div></div>';
+  return html;
+};
+function setRpdfFile(f) {
+  if (!f) return;
+  if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) { RPDF.err = f.name + ' is not a PDF. Export the report as PDF first (in PowerPoint: File › Export › PDF).'; render(); return; }
+  if (f.size > 40e6) { RPDF.err = f.name + ' is larger than 40 MB.'; render(); return; }
+  RPDF.file = f; RPDF.err = ''; RPDF.result = null; RPDF.status = ''; RPDF.saved = null; render();
+}
+VIEWS.pdfimport.after = function () {
+  var drop = $('#rpDrop'), inp = $('#rpFile');
+  inp.onchange = function () { setRpdfFile(inp.files[0]); };
+  drop.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } };
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { setRpdfFile(e.dataTransfer.files[0]); });
+  $('#rpMonthSel').onchange = function (e) { rpdfSync(); RPDF.month = e.target.value; RPDF.monthTouched = true; render(); };
+  var cl = $('#rpClear'); if (cl) cl.onclick = function () { RPDF.file = null; RPDF.result = null; RPDF.status = ''; RPDF.err = ''; RPDF.monthTouched = false; render(); };
+  var um = $('#rpUseMonth'); if (um) um.onclick = function () { rpdfSync(); RPDF.month = RPDF.result.month; render(); };
+  $$('[data-rpinc]').forEach(function (c) { c.onchange = function () { rpdfSync(); render(); }; });
+  $$('[data-rpscope]').forEach(function (s) { s.onchange = function () { rpdfSync(); RPDF.result.records[+s.dataset.rpscope].scope = s.value; render(); }; });
+  var ad = $('#rpAdd'); if (ad) ad.onclick = function () { rpdfSync(); var pid = $('#rpAddP').value; RPDF.result.records.push({ platformId: pid, scope: pid === 'x' ? 'organic' : 'total', include: true, values: {}, conflicts: {} }); render(); };
+  $('#rpRead').onclick = async function () {
+    RPDF.busy = true; RPDF.err = ''; RPDF.status = 'Starting…'; RPDF.result = null; RPDF.saved = null; render();
+    var setS = function (t) { RPDF.status = t; var el = $('#rpStatus'); if (el) el.textContent = t; };
+    try {
+      var r = await readReportPdf(RPDF.file, setS);
+      if (SAMPLE && r.text.replace(/\s/g, '').length > 200) { try { setS('Claude is reading the report…'); var c = await readReportPdfClaude(r.text, r.month); if (c.records.length) { c.pages = r.pages; c.skipped = []; r = c; } } catch (e) { setS('Claude is busy, using on-device reading instead…'); } }
+      RPDF.result = r; if (r.month && !RPDF.monthTouched && r.month <= thisMonth()) RPDF.month = r.month;
+      RPDF.status = r.records.length + ' platform record(s) found. Check them before saving.';
+    } catch (e) { console.error(e); RPDF.err = (e && e.message) || 'The PDF could not be read.'; RPDF.status = ''; }
+    RPDF.busy = false; render();
+  };
+  var dc = $('#rpDiscard'); if (dc) dc.onclick = function () { RPDF.result = null; RPDF.status = ''; render(); };
+  var sv = $('#rpSave'); if (sv) sv.onclick = async function () {
+    rpdfSync();
+    var bad = [], jobs = [], seen = {};
+    RPDF.result.records.forEach(function (rec) {
+      if (!rec.include) return;
+      var key = rec.platformId + '|' + rec.scope; if (seen[key]) { bad.push(pName(rec.platformId) + ' (' + rec.scope + ') appears twice'); return; } seen[key] = 1;
+      var patch = {};
+      Object.keys(rec.use || {}).forEach(function (f) { if (!rec.use[f]) return; var raw = String((rec.edits || {})[f] || '').trim(); if (raw === '') return; var v = N(raw); if (v === null || v < 0) bad.push(pName(rec.platformId) + ': ' + FIELDS.find(function (x) { return x.k === f; }).l); else patch[f] = v; });
+      if (Object.keys(patch).length) jobs.push({ rec: rec, patch: patch });
+    });
+    if (bad.length) { $('#rpErr').textContent = 'Check these: ' + bad.join('; ') + '.'; return; }
+    if (!jobs.length) { $('#rpErr').textContent = 'Tick at least one figure to save.'; return; }
+    this.disabled = true;
+    var fname = RPDF.file ? RPDF.file.name : 'report PDF', done = 0;
+    await holdRender(async function () {
+      for (var i = 0; i < jobs.length; i++) {
+        var j = jobs[i], ex = findRecord(j.rec.platformId, RPDF.month, j.rec.scope);
+        var stamp = 'Imported from report PDF "' + fname + '" on ' + new Date().toLocaleDateString('en-GB') + ' (' + Object.keys(j.patch).map(function (f) { return FIELDS.find(function (x) { return x.k === f; }).l; }).join(', ') + ').';
+        var rec = Object.assign({}, ex || { createdAt: new Date().toISOString(), extras: [] }, j.patch, { platformId: j.rec.platformId, month: RPDF.month, scope: j.rec.scope, importedFrom: fname });
+        FIELDS.forEach(function (f) { if (rec[f.k] === undefined) rec[f.k] = null; });
+        rec.notes = (ex && ex.notes ? ex.notes + '\n' : '') + stamp; if (ex && ex.sample) delete rec.sample;
+        try { await saveDoc('metrics', ex ? ex.id : uidGen('m'), rec); done++; } catch (e) { if (e && e.code === 'quota_exceeded') break; }
+      }
+      resetPeriods(RPDF.month);
+    });
+    RPDF.saved = 'Saved ' + done + ' platform record(s) for ' + mLabel(RPDF.month, true) + ' from ' + fname + '.';
+    toast(RPDF.saved); RPDF.result = null; RPDF.file = null; RPDF.status = ''; RPDF.monthTouched = false; render();
   };
 };
 // ===================== ACCOUNTS (sign in / sign up) =====================
@@ -2399,6 +2685,7 @@ function buildIndex() {
    ['Top Content', 'Insights · rank posts, pillars, formats and posting days', 'posts content best', '#content'],
    ['Campaign Analytics', 'Insights · campaign targets and results', 'campaigns', '#campaigns'],
    ['Screenshot import', 'Data Entry · read figures from dashboard screenshots', 'ocr image photo upload', '#screens'],
+   ['Report PDF import', 'Data Entry · read figures from a finished monthly report PDF', 'pdf report upload import finished', '#pdfimport'],
    ['CSV import', 'Data Entry · upload a spreadsheet of past months', 'upload spreadsheet excel file', '#import'],
    ['Account', 'Settings · name, password, sign out', 'profile password user', '#preferences'],
    ['Backup and restore', 'Settings · download or restore a full backup', 'export json data', '#preferences']
@@ -3201,7 +3488,7 @@ VIEWS.preferences = function () {
     '<div class="panel"><div class="panel-h"><h2>Display and calculations</h2></div><div class="panel-b"><div class="form-grid"><div class="field"><label for="sTheme">Theme</label><select id="sTheme"><option value="system">Match system</option><option value="light"' + (st.theme === 'light' ? ' selected' : '') + '>Light</option><option value="dark"' + (st.theme === 'dark' ? ' selected' : '') + '>Dark</option></select></div><div class="field"><label for="sEr">Engagement-rate method ' + tip('By reach: engagements ÷ reach. By followers: engagements ÷ closing followers. The selected method is labelled everywhere it is used.') + '</label><select id="sEr"><option value="reach">By reach</option><option value="followers"' + (st.erMethod === 'followers' ? ' selected' : '') + '>By followers</option></select></div><div class="field"><label for="sDen">Engagement-rate denominator ' + tip('Recommended: only reach that has matching engagement data. Your monthly report method divides all engagements by all reported reach, including X paid impressions that have no engagement data, which lowers the rate.') + '</label><select id="sDen"><option value="matched">Matched reach only (recommended)</option><option value="all"' + (st.erDenominator === 'all' ? ' selected' : '') + '>All reported reach (report method)</option></select></div><div class="field"><label for="sCur">Currency label</label><input type="text" id="sCur" value="' + h(st.currency) + '" maxlength="5"></div><div class="field"><label for="sNear">Default "near target" %</label><input type="text" inputmode="decimal" id="sNear" value="' + h(st.nearPct) + '"></div></div><div class="actions" style="margin-top:14px"><button class="btn primary" id="sSave">Save settings</button></div></div></div>' +
     '<div class="panel"><div class="panel-h"><h2>Platforms</h2><p>Hide platforms you do not use. Hidden platforms are left out of totals but their data is kept.</p></div><div class="panel-b">' + allPlatforms().map(function (p) { var n = S.metrics.filter(function (r) { return r.platformId === p.id; }).length; return '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)"><label class="chk" style="flex:1;margin:0"><input type="checkbox" data-pvis="' + h(p.id) + '"' + (hid.indexOf(p.id) < 0 ? ' checked' : '') + '> ' + pDot(p.id) + ' ' + h(p.name) + '</label><span class="small muted">' + n + ' record(s)</span>' + (p.custom ? '<button class="btn sm danger" data-pdel="' + h(p.id) + '">Remove</button>' : '') + '</div>'; }).join('') +
     '<div class="fieldset-t">Add a platform</div><div class="actions"><input type="text" id="npName" placeholder="e.g. Snapchat, WhatsApp Channel" style="flex:1;min-width:160px"><input type="color" id="npColor" value="#0EA5E9" aria-label="Colour" style="width:44px;height:36px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--panel)"><button class="btn" id="npAdd">Add platform</button></div></div></div>' +
-    '<div class="panel"><div class="panel-h"><h2>Data and backup</h2></div><div class="panel-b"><div class="fieldset-t" style="margin-top:0">Monthly report figures</div><p class="small muted" style="margin-top:0">July–September 2026 figures from your August and September reports. Restoring re-adds any you deleted and resets them to the report values, without touching months you entered yourself.</p><div class="actions" style="margin-bottom:6px"><button class="btn" id="rsReports">Restore report figures</button></div><div class="fieldset-t">Sample data</div><p class="small muted" style="margin-top:0">Fictional figures for testing only. Any month that already holds real data is skipped entirely with deliberate gaps, a zero opening follower count and organic/paid splits, for testing. Every sample record is tagged and can be removed in one step.</p><div class="actions"><button class="btn" data-loadsample>Load sample data</button><button class="btn danger" id="rmSample"' + (hasSample() ? '' : ' disabled') + '>Remove sample data</button></div>' +
+    '<div class="panel"><div class="panel-h"><h2>Data and backup</h2></div><div class="panel-b"><div class="fieldset-t" style="margin-top:0">Monthly report figures</div><p class="small muted" style="margin-top:0">July–November 2026 figures from your August and September reports. Restoring re-adds any you deleted and resets them to the report values, without touching months you entered yourself.</p><div class="actions" style="margin-bottom:6px"><button class="btn" id="rsReports">Restore report figures</button></div><div class="fieldset-t">Sample data</div><p class="small muted" style="margin-top:0">Fictional figures for testing only. Any month that already holds real data is skipped entirely with deliberate gaps, a zero opening follower count and organic/paid splits, for testing. Every sample record is tagged and can be removed in one step.</p><div class="actions"><button class="btn" data-loadsample>Load sample data</button><button class="btn danger" id="rmSample"' + (hasSample() ? '' : ' disabled') + '>Remove sample data</button></div>' +
     '<div class="fieldset-t">Exports</div><div class="actions"><button class="btn" id="exM">Monthly metrics CSV</button><button class="btn" id="exC">Content CSV</button><button class="btn" id="exB">Full backup (JSON)</button></div>' +
     '<div class="fieldset-t">Restore from backup</div><p class="small muted" style="margin-top:0">Adds the records in a Motion Analytics backup file. Records with the same ID are replaced.</p><input type="file" id="rsFile" accept=".json,application/json">' +
     '<div class="fieldset-t">Danger zone</div><button class="btn danger" id="delAll">Delete all performance data</button><p class="small muted">Permanently deletes monthly records, posts, campaigns and report drafts. KPIs, platforms and settings are kept. Export a backup first.</p></div></div>' +
@@ -3215,7 +3502,7 @@ VIEWS.preferences.after = function () {
   $('#npAdd').onclick = async function () { var n = $('#npName').value.trim(); if (!n) { toast('Enter a platform name.', true); return; } if (allPlatforms().some(function (p) { return p.name.toLowerCase() === n.toLowerCase(); })) { toast('That platform already exists.', true); return; } await saveDoc('platforms', 'p_' + normH(n).slice(0, 30) + '_' + Date.now().toString(36), { name: n, color: $('#npColor').value }); toast(n + ' added'); };
   $$('[data-pdel]').forEach(function (b) { b.onclick = async function () { var id = b.dataset.pdel, n = S.metrics.filter(function (r) { return r.platformId === id; }).length; if (n) { toast('Delete or move its ' + n + ' record(s) first, or hide it instead.', true); return; } if (await confirmBox('Remove platform?', 'Remove ' + h(pName(id)) + ' from the platform list.', 'Remove', true)) await deleteDoc('platforms', id); }; });
   $('#rmSample').onclick = removeSample;
-  $('#rsReports').onclick = async function () { if (await confirmBox('Restore report figures?', 'Re-add the July–September 2026 report figures and reset them to the report values. Months where you entered your own figures are left alone. Sample data will be removed.', 'Restore')) seedReports(true); };
+  $('#rsReports').onclick = async function () { if (await confirmBox('Restore report figures?', 'Re-add the July–November 2026 report figures and reset them to the report values. Months where you entered your own figures are left alone. Sample data will be removed.', 'Restore')) seedReports(true); };
   $('#exM').onclick = exportMetricsCSV;
   $('#exC').onclick = function () { location.hash = '#content'; setTimeout(function () { var e = $('#ctExport'); if (e) e.click(); else toast('No content to export yet.', true); }, 80); };
   $('#exB').onclick = function () { doBackup(); };
@@ -3312,9 +3599,9 @@ async function removeSample() {
 }
 
 // ---------- Data Entry sections ----------
-var SECT_ICONS = { entry: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>', screens: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', 'import': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>' };
-function dataEntryTabs(active) { return '<nav class="sect" aria-label="Data entry methods">' + [['entry', 'Monthly figures'], ['screens', 'Screenshot import'], ['import', 'CSV import']].map(function (t) { return '<a href="#' + t[0] + '" class="' + (t[0] === active ? 'on' : '') + '"' + (t[0] === active ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + SECT_ICONS[t[0]] + '</svg>' + t[1] + '</a>'; }).join('') + '</nav>'; }
-['entry', 'screens', 'import'].forEach(function (r) { var v = VIEWS[r], w = function () { return dataEntryTabs(r) + v(); }; w.after = v.after; VIEWS[r] = w; });
+var SECT_ICONS = { pdfimport: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/>', entry: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>', screens: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', 'import': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>' };
+function dataEntryTabs(active) { return '<nav class="sect" aria-label="Data entry methods">' + [['entry', 'Monthly figures'], ['screens', 'Screenshot import'], ['pdfimport', 'Report PDF import'], ['import', 'CSV import']].map(function (t) { return '<a href="#' + t[0] + '" class="' + (t[0] === active ? 'on' : '') + '"' + (t[0] === active ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + SECT_ICONS[t[0]] + '</svg>' + t[1] + '</a>'; }).join('') + '</nav>'; }
+['entry', 'screens', 'pdfimport', 'import'].forEach(function (r) { var v = VIEWS[r], w = function () { return dataEntryTabs(r) + v(); }; w.after = v.after; VIEWS[r] = w; });
 SECT_ICONS.insights = '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/>'; SECT_ICONS.content = '<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8Z"/>'; SECT_ICONS.campaigns = '<path d="M3 11l15-6v14L3 13z"/><path d="M11 14.5V19a2 2 0 0 1-4 0v-5.5"/>';
 function insightsTabs(active) { return '<nav class="sect" aria-label="Insights sections">' + [['insights', 'Marketing insights'], ['content', 'Top Content'], ['campaigns', 'Campaign Analytics']].map(function (t) { return '<a href="#' + t[0] + '" class="' + (t[0] === active ? 'on' : '') + '"' + (t[0] === active ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + SECT_ICONS[t[0]] + '</svg>' + t[1] + '</a>'; }).join('') + '</nav>'; }
 ['insights', 'content', 'campaigns'].forEach(function (r) { var v = VIEWS[r], w = function () { return insightsTabs(r) + v(); }; w.after = v.after; VIEWS[r] = w; });
@@ -3346,7 +3633,7 @@ function render() {
   MOTION.chartAnim = changed && !rm; Calc.mode.er = S.settings.erDenominator === 'all' ? 'all' : 'matched';
   var r = ROUTES.find(function (x) { return x[0] === S.route; }) || ROUTES[0]; S.route = r[0];
   $('#pageTitle').textContent = r[1]; document.title = r[1] + ' · Motion Analytics';
-  var navR = ['screens', 'import'].indexOf(S.route) >= 0 ? 'entry' : ['content', 'campaigns'].indexOf(S.route) >= 0 ? 'insights' : S.route;
+  var navR = ['screens', 'import', 'pdfimport'].indexOf(S.route) >= 0 ? 'entry' : ['content', 'campaigns'].indexOf(S.route) >= 0 ? 'insights' : S.route;
   $$('#nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.r === navR); if (a.dataset.r === navR) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   var v = VIEWS[S.route], html;
   try { html = v(); } catch (e) { console.error(e); html = '<div class="banner err">This page could not be displayed: ' + h(e.message) + '</div>'; }
